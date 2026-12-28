@@ -67,6 +67,7 @@
     <div class="footer-row">
       <span>&copy; 2026 RariQ. All rights reserved.</span>
       <span>RariQ Publishing · Clyde, North Carolina</span>
+      <span class="visitor-count" id="gc-wrap" hidden>Visitors: <span id="gc-total"></span></span>
     </div>
     <div class="footer-links">
       <a href="catalog.html">Catalog</a>
@@ -81,5 +82,9 @@
     </div>
   </div>
 </footer>
+<script data-goatcounter="https://rariq.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){var r=new XMLHttpRequest();r.addEventListener('load',function(){try{var d=JSON.parse(this.responseText);if(d&&d.count!==undefined){document.getElementById('gc-total').textContent=Number(d.count).toLocaleString('en-US');document.getElementById('gc-wrap').hidden=false;}}catch(e){}});r.open('GET','https://rariq.goatcounter.com/counter/TOTAL.json');r.send();})();
+</script>
 </body>
 </html>

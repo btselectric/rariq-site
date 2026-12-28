@@ -38,7 +38,7 @@
     <h2>How information is used</h2>
     <p class="section-copy">Information may be used to respond to inquiries, operate and improve RariQ, maintain security, support transactions and partnerships, and comply with applicable legal obligations.</p>
     <h2>Third-party services</h2>
-    <p class="section-copy">RariQ may use third-party providers for hosting, payments, analytics, product data, affiliate programs and other platform functions. Those providers may process information under their own privacy policies.</p>
+    <p class="section-copy">RariQ may use third-party providers for hosting, payments, analytics, product data, affiliate programs and other platform functions. Those providers may process information under their own privacy policies. This website uses GoatCounter, a privacy-friendly analytics service, to count visits; it does not use advertising trackers.</p>
     <h2>Affiliate links</h2>
     <p class="section-copy">RariQ may contain affiliate links. When you follow an affiliate link, the merchant or affiliate network may use cookies or similar technologies to attribute qualifying purchases to RariQ.</p>
     <h2>Data security and retention</h2>
@@ -59,6 +59,7 @@
     <div class="footer-row">
       <span>&copy; 2026 RariQ. All rights reserved.</span>
       <span>RariQ Publishing · Clyde, North Carolina</span>
+      <span class="visitor-count" id="gc-wrap" hidden>Visitors: <span id="gc-total"></span></span>
     </div>
     <div class="footer-links">
       <a href="catalog.html">Catalog</a>
@@ -73,5 +74,9 @@
     </div>
   </div>
 </footer>
+<script data-goatcounter="https://rariq.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){var r=new XMLHttpRequest();r.addEventListener('load',function(){try{var d=JSON.parse(this.responseText);if(d&&d.count!==undefined){document.getElementById('gc-total').textContent=Number(d.count).toLocaleString('en-US');document.getElementById('gc-wrap').hidden=false;}}catch(e){}});r.open('GET','https://rariq.goatcounter.com/counter/TOTAL.json');r.send();})();
+</script>
 </body>
 </html>
