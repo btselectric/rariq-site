@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guestbook | RariQ</title>
+<meta name="description" content="Sign the RariQ guestbook — leave your name, where you're from, and a note for fellow collectors.">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="assets/rariq-logo.png">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">
+      <img src="assets/rariq-logo.png" alt="RariQ crown logo">
+      <span><span class="brand-name">Rari<span>Q</span></span><span class="brand-tag">Numismatics, valued right</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="books.html">Books</a>
+      <a href="magazines.html">Magazines</a>
+      <a href="app.html">App</a>
+      <a href="about.html">About &amp; Contact</a>
+      <a href="guestbook.html" class="active">Guestbook</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">The RariQ Guestbook</div>
+    <h1>Stopped by?<br><span class="gold">Sign the book.</span></h1>
+    <p class="lede">Collectors, readers and the coin-curious — leave your name, where you're from, and a note. Tell us what you're hunting, what you found in your change, or just say hello. We read every signature.</p>
+  </div>
+
+  <section style="padding-top:0">
+    <div class="grid two">
+      <div class="card">
+        <h3>Leave your signature</h3>
+        <!-- Shown until the guestbook is wired to its form (see GUESTBOOK-WIRING.md) -->
+        <div id="gb-pending">
+          <p>The guestbook is being bound right now — the signature page opens in the next day or so. Check back and be one of the first names in it.</p>
+          <p>Want to reach us in the meantime? Email <a href="mailto:rariqapp@gmail.com">rariqapp@gmail.com</a>.</p>
+        </div>
+        <form id="gb-form" class="gb-form" hidden novalidate>
+          <label for="gb-name">Your name</label>
+          <input id="gb-name" name="name" type="text" maxlength="60" autocomplete="name" required>
+          <label for="gb-from">Where are you from?</label>
+          <input id="gb-from" name="from" type="text" maxlength="60" autocomplete="address-level2" placeholder="City, State — or country">
+          <label for="gb-message">Your message</label>
+          <textarea id="gb-message" name="message" rows="5" maxlength="500" required placeholder="What are you collecting? What did you find?"></textarea>
+          <!-- Honeypot: humans never see or fill this; bots do. -->
+          <div class="gb-hp" aria-hidden="true">
+            <label>Leave this empty<input id="gb-website" name="website" type="text" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <p class="gb-note">Your signature shows below once it syncs (give it a minute). Please don't put an email address or links in your message — signatures with those are taken down. We keep the book clean.</p>
+          <button class="btn" type="submit" id="gb-submit">Sign the guestbook</button>
+          <p id="gb-status" class="gb-status" role="status"></p>
+        </form>
+      </div>
+      <div>
+        <h2 class="section-title" style="font-size:28px">Signatures</h2>
+        <p class="section-copy" id="gb-count" style="margin-bottom:18px"></p>
+        <div id="gb-list">
+          <div class="card"><p>The first signatures will appear here.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <span>&copy; 2026 RariQ. All rights reserved.</span>
+      <span>RariQ Publishing · Clyde, North Carolina</span>
+      <span class="visitor-count" id="gc-wrap" hidden>Visitors: <span id="gc-total"></span></span>
+    </div>
+    <div class="footer-links">
+      <a href="catalog.html">Catalog</a>
+      <a href="books.html">Books</a>
+      <a href="magazines.html">Magazines</a>
+      <a href="app.html">App</a>
+      <a href="about.html">About &amp; Contact</a>
+      <a href="guestbook.html">Guestbook</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+      <a href="mailto:rariqapp@gmail.com">rariqapp@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<script data-goatcounter="https://rariq.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){var r=new XMLHttpRequest();r.addEventListener('load',function(){try{var d=JSON.parse(this.responseText);if(d&&d.count!==undefined){document.getElementById('gc-total').textContent=Number(d.count).toLocaleString('en-US');document.getElementById('gc-wrap').hidden=false;}}catch(e){}});r.open('GET','https://rariq.goatcounter.com/counter/TOTAL.json');r.send();})();
+</script>
+<script>
+/* ===== Guestbook wiring (see GUESTBOOK-WIRING.md) =====
+   Fill these three values once the Google Form + linked Sheet exist:
+   - formAction: the form's .../formResponse URL
+   - entryIds:   the entry.NNNNN field ids for the three questions
+   - feedUrl:    the linked Sheet's gviz JSON URL
+   Until then the page shows its "opening soon" state — no dead form. */
+var GB_CONFIG = {
+  formAction: "",
+  entryIds: { name: "", from: "", message: "" },
+  feedUrl: ""
+};
+
+(function(){
+  var wired = GB_CONFIG.formAction && GB_CONFIG.feedUrl &&
+              GB_CONFIG.entryIds.name && GB_CONFIG.entryIds.message;
+  var form = document.getElementById('gb-form');
+  var pending = document.getElementById('gb-pending');
+  var list = document.getElementById('gb-list');
+  var count = document.getElementById('gb-count');
+  if (!wired) return;
+  pending.hidden = true;
+  form.hidden = false;
+
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+  /* Never display anything that looks like an email address. */
+  function clean(s){
+    return String(s == null ? "" : s).replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[removed]").trim();
+  }
+
+  function render(entries){
+    if (!entries.length){
+      list.innerHTML = '<div class="card"><p>No signatures yet — yours could be the first.</p></div>';
+      count.textContent = "";
+      return;
+    }
+    count.textContent = entries.length + (entries.length === 1 ? " signature" : " signatures") + " so far";
+    list.innerHTML = entries.map(function(e){
+      var when = e.when ? '<span class="gb-when">' + esc(e.when) + '</span>' : "";
+      var from = e.from ? '<span class="gb-from">' + esc(e.from) + '</span>' : "";
+      return '<div class="card gb-entry"><p class="gb-msg">' + esc(e.message) + '</p>' +
+             '<p class="gb-sig"><strong>' + esc(e.name) + '</strong>' + from + when + '</p></div>';
+    }).join("");
+  }
+
+  function loadSignatures(){
+    fetch(GB_CONFIG.feedUrl)
+      .then(function(r){ return r.text(); })
+      .then(function(t){
+        var start = t.indexOf("{"), end = t.lastIndexOf("}");
+        var data = JSON.parse(t.slice(start, end + 1));
+        var cols = (data.table.cols || []).map(function(c){ return (c.label || "").toLowerCase(); });
+        var iName = cols.findIndex(function(l){ return l.indexOf("name") > -1; });
+        var iFrom = cols.findIndex(function(l){ return l.indexOf("from") > -1 || l.indexOf("where") > -1; });
+        var iMsg  = cols.findIndex(function(l){ return l.indexOf("message") > -1; });
+        if (iName < 0 || iMsg < 0) throw new Error("columns");
+        var entries = (data.table.rows || []).map(function(row){
+          function v(i){ return i > -1 && row.c && row.c[i] ? (row.c[i].f || row.c[i].v || "") : ""; }
+          return { when: v(0), name: clean(v(iName)), from: clean(v(iFrom)), message: clean(v(iMsg)) };
+        }).filter(function(e){ return e.name && e.message; });
+        entries.reverse(); /* newest first */
+        render(entries);
+      })
+      .catch(function(){
+        list.innerHTML = '<div class="card"><p>Signatures are having trouble loading — please refresh in a moment.</p></div>';
+      });
+  }
+  loadSignatures();
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var status = document.getElementById('gb-status');
+    if (document.getElementById('gb-website').value) return; /* honeypot tripped */
+    var name = document.getElementById('gb-name').value.trim();
+    var from = document.getElementById('gb-from').value.trim();
+    var msg  = document.getElementById('gb-message').value.trim();
+    if (!name || !msg){ status.textContent = "Please add your name and a message."; return; }
+    var btn = document.getElementById('gb-submit');
+    btn.disabled = true;
+    status.textContent = "Signing…";
+    var body = new URLSearchParams();
+    body.append(GB_CONFIG.entryIds.name, name);
+    if (GB_CONFIG.entryIds.from) body.append(GB_CONFIG.entryIds.from, from);
+    body.append(GB_CONFIG.entryIds.message, msg);
+    fetch(GB_CONFIG.formAction, { method: "POST", mode: "no-cors", body: body })
+      .then(function(){
+        status.textContent = "Thank you — you're in the book! Your signature appears below once it syncs, usually within a minute.";
+        form.reset();
+        btn.disabled = false;
+        setTimeout(loadSignatures, 20000);
+        setTimeout(loadSignatures, 60000);
+      })
+      .catch(function(){
+        status.textContent = "That didn't go through — please try once more.";
+        btn.disabled = false;
+      });
+  });
+})();
+</script>
+</body>
+</html>
