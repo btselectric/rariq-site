@@ -103,3 +103,9 @@ address{font-style:normal;color:var(--muted);line-height:1.7}
 .gb-sig strong{color:var(--gold)}
 .gb-from::before{content:" · "}
 .gb-when{float:right;color:var(--muted);font-size:12.5px}
+
+.values-wrap{overflow-x:auto;margin:18px 0}
+table.values{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--panel)}
+table.values th,table.values td{border:1px solid var(--line);padding:7px 10px;text-align:right;white-space:nowrap}
+table.values th{background:var(--panel2);color:var(--gold);font-weight:700}
+table.values th:first-child,table.values td:first-child{text-align:left;font-weight:600}
