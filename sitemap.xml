@@ -41,6 +41,51 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://rariqcollector.com/morgan-dollar-value.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rariqcollector.com/peace-dollar-value.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rariqcollector.com/wheat-penny-value.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rariqcollector.com/steel-penny-value.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rariqcollector.com/indian-head-penny-value.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rariqcollector.com/buffalo-nickel-value.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rariqcollector.com/mercury-dime-value.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rariqcollector.com/walking-liberty-half-value.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://rariqcollector.com/kennedy-half-dollar-value.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://rariqcollector.com/books.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
