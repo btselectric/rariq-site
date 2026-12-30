@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submit Your Find | RariQ Magazine</title>
+<meta name="description" content="Submit a variety or error coin for RariQ Magazine's reader spotlight — one reader's coin featured every issue, printed with its full RariQ Values grid.">
+<link rel="stylesheet" href="styles.css?v=6">
+<link rel="icon" href="assets/rariq-logo.png">
+<style>
+.gb-form input[type="email"],.gb-form input[type="file"]{width:100%;background:var(--bg2);border:1px solid var(--line);
+  border-radius:10px;color:var(--ink);font:inherit;font-size:15px;padding:11px 13px}
+.gb-form input[type="email"]:focus,.gb-form input[type="file"]:focus{outline:2px solid var(--gold2);outline-offset:1px}
+.gb-form input[type="file"]{padding:9px 13px}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="index.html">
+      <img src="assets/rariq-logo.png" alt="RariQ crown logo">
+      <span><span class="brand-name">Rari<span>Q</span></span><span class="brand-tag">Numismatics, valued right</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="catalog.html">Catalog</a>
+      <a href="coin-price-guide.html">Coin Values</a>
+      <a href="books.html">Books</a>
+      <a href="magazines.html">Magazines</a>
+      <a href="app.html">App</a>
+      <a href="about.html">About &amp; Contact</a>
+      <a href="guestbook.html">Guestbook</a>
+      <a href="submit.html" class="active">Submit Your Find</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">RariQ Magazine · Reader Spotlight</div>
+    <h1>Submit Your <span class="gold">Find</span></h1>
+    <p class="lede">Starting with Issue 2, RariQ Magazine features one reader-submitted variety or error coin every issue — photographed, attributed, and printed with its full RariQ Values grid. Found something interesting? Send us clear, straight-on photographs of both sides, with the date, mintmark, and where the coin was found.</p>
+  </div>
+
+  <section style="padding-top:0">
+    <div class="panel">
+      <h2>Send your coin</h2>
+      <p>Fill out the form below and attach a clear, straight-on photo of each side of the coin. Submissions are for the magazine feature — not an appraisal service. We cannot value coins from photographs alone, but a genuine new variety find — documented, photographed, and verified — is exactly the kind of collecting this magazine exists to print.</p>
+      <p class="gb-status" id="sent-note" hidden>Thank you — your submission is on its way to us. If your coin is featured, we'll email you before the issue goes to print.</p>
+      <form class="gb-form" action="https://formsubmit.co/rariqapp@gmail.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="RariQ Magazine — Submit Your Find submission">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://rariqcollector.com/submit.html?sent=1">
+        <div class="gb-hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+        <label for="f-name">Your name</label>
+        <input type="text" id="f-name" name="Name" required autocomplete="name">
+
+        <label for="f-email">Your email</label>
+        <input type="email" id="f-email" name="Email" required autocomplete="email">
+
+        <label for="f-date">Coin date</label>
+        <input type="text" id="f-date" name="Coin date" required placeholder="e.g. 1878">
+
+        <label for="f-mintmark">Mintmark</label>
+        <input type="text" id="f-mintmark" name="Mintmark" placeholder="e.g. S, CC — or 'none'">
+
+        <label for="f-type">Denomination / type (if known)</label>
+        <input type="text" id="f-type" name="Denomination / type" placeholder="e.g. Morgan dollar">
+
+        <label for="f-found">Where was the coin found?</label>
+        <input type="text" id="f-found" name="Where found" required placeholder="e.g. a coin roll, a flea market, grandpa's collection">
+
+        <label for="f-desc">Tell us about it</label>
+        <textarea id="f-desc" name="Description" rows="5" placeholder="What looks different about this coin? What should we look for in the photos?"></textarea>
+
+        <label for="f-front">Front (obverse) photo</label>
+        <input type="file" id="f-front" name="Front photo (obverse)" accept="image/*" required>
+
+        <label for="f-back">Back (reverse) photo</label>
+        <input type="file" id="f-back" name="Back photo (reverse)" accept="image/*" required>
+
+        <button class="btn" type="submit">Submit your find</button>
+        <p class="gb-note">By submitting, you give RariQ Publishing permission to print your photos and first name in the magazine if your coin is featured.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <span>&copy; 2026 RariQ. All rights reserved.</span>
+      <span>RariQ Publishing · Clyde, North Carolina</span>
+      <span class="visitor-count" id="gc-wrap" hidden>Visitors: <span id="gc-total"></span></span>
+    </div>
+    <div class="footer-links">
+      <a href="catalog.html">Catalog</a>
+      <a href="books.html">Books</a>
+      <a href="magazines.html">Magazines</a>
+      <a href="app.html">App</a>
+      <a href="about.html">About &amp; Contact</a>
+      <a href="guestbook.html">Guestbook</a>
+      <a href="submit.html">Submit Your Find</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+      <a href="mailto:rariqapp@gmail.com">rariqapp@gmail.com</a>
+    </div>
+  </div>
+</footer>
+<script data-goatcounter="https://rariq.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){var r=new XMLHttpRequest();r.addEventListener('load',function(){try{var d=JSON.parse(this.responseText);if(d&&d.count!==undefined){document.getElementById('gc-total').textContent=Number(d.count).toLocaleString('en-US');document.getElementById('gc-wrap').hidden=false;}}catch(e){}});r.open('GET','https://rariq.goatcounter.com/counter/TOTAL.json');r.send();})();
+(function(){if(/[?&]sent=1/.test(location.search)){var n=document.getElementById('sent-note');if(n){n.hidden=false;n.scrollIntoView({block:'center'});}}})();
+</script>
+</body>
+</html>
