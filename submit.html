@@ -69,11 +69,15 @@
         <label for="f-type">Denomination / type (if known)</label>
         <input type="text" id="f-type" name="Denomination / type" placeholder="e.g. Morgan dollar">
 
-        <label for="f-found">Where was the coin found?</label>
-        <input type="text" id="f-found" name="Where found" required placeholder="e.g. a coin roll, a flea market, grandpa's collection">
+        <label for="f-story">Your story — in your own words</label>
+        <textarea id="f-story" name="Your story" rows="5" required placeholder="What is it, and where did it come from? What looks different about this coin — what should we look for in the photos?"></textarea>
 
-        <label for="f-desc">Tell us about it</label>
-        <textarea id="f-desc" name="Description" rows="5" placeholder="What looks different about this coin? What should we look for in the photos?"></textarea>
+        <label for="f-paid">What did you pay or trade for it?</label>
+        <input type="text" id="f-paid" name="What they paid or traded" placeholder="e.g. $5 at a flea market, traded a silver dime, found in a coin roll">
+
+        <label for="f-credit">How should we credit you in print?</label>
+        <input type="text" id="f-credit" name="Credit preference" placeholder="Leave blank for first name and state">
+        <p class="gb-note" style="margin-top:6px">Finds we print are credited by first name and state unless you tell us otherwise.</p>
 
         <label for="f-front">Front (obverse) photo</label>
         <input type="file" id="f-front" name="Front photo (obverse)" accept="image/*" required>
